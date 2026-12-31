@@ -76,6 +76,7 @@ def actualizar_index():
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <script src="https://quge5.com" data-zone="329971" async data-cfasync="false"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="329971" async data-cfasync="false"></script>
     <meta name="monetag" content="bb67e8d572786e74a47578394ac5fdbd">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -142,6 +143,7 @@ def main():
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <script src="https://quge5.com" data-zone="329971" async data-cfasync="false"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="329971" async data-cfasync="false"></script>
     <meta name="monetag" content="bb67e8d572786e74a47578394ac5fdbd">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
