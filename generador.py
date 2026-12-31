@@ -86,6 +86,7 @@ def actualizar_index():
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="monetag" content="bb67e8d572786e74a47578394ac5fdbd">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Descubrimientos y Guías Diarias</title>
     <style>
@@ -150,6 +151,7 @@ def main():
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="monetag" content="bb67e8d572786e74a47578394ac5fdbd">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{titulo}</title>
     <style>
