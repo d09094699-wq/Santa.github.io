@@ -112,7 +112,7 @@ def main():
     Temas que NO debes repetir: {evitar}.
 
     Usa este formato exacto:
-    TITULO: Un título llamativo que genere curiosidad
+    TITULO: Escribe un título irresistible de máximo 12 palabras que genere mucha curiosidad (usa números, secretos útiles, advertencias o beneficios claros; nunca lo dejes incompleto)
     CONTENIDO:
     <p>Primer párrafo...</p>
     <h2>Subtítulo</h2>

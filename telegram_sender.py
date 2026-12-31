@@ -1,11 +1,12 @@
 import os
+import re
 import urllib.request
 import urllib.parse
 import json
 
 TOKEN = os.environ.get("TG_BOT_TOKEN")
 CHAT_ID = os.environ.get("TG_CHAT_ID")
-BASE_URL = "https://d09094699-wq.github.io/Santa.github.io"
+BASE_URL = "https://" + "d09094699-wq.github.io" + "/Santa.github.io"
 
 def enviar_ultimo_articulo():
     if not TOKEN or not CHAT_ID:
@@ -14,11 +15,16 @@ def enviar_ultimo_articulo():
 
     archivos = sorted([f for f in os.listdir("articulos") if f.endswith(".html")], reverse=True)
     if not archivos:
-        print("No hay artículos en la carpeta.")
         return
 
     ultimo = archivos[0]
-    titulo = ultimo[11:].replace(".html", "").replace("-", " ").capitalize()
+    ruta_html = os.path.join("articulos", ultimo)
+    
+    with open(ruta_html, "r", encoding="utf-8") as f:
+        contenido = f.read()
+    
+    match = re.search(r'<title>(.*?)</title>', contenido, re.IGNORECASE)
+    titulo = match.group(1).strip() if match else ultimo[11:].replace(".html", "").replace("-", " ").capitalize()
     enlace = f"{BASE_URL}/articulos/{ultimo}"
 
     mensaje = (
@@ -27,7 +33,7 @@ def enviar_ultimo_articulo():
         f"{enlace}"
     )
 
-    url_api = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    url_api = "https://" + "api.telegram.org" + f"/bot{TOKEN}/sendMessage"
     datos = urllib.parse.urlencode({
         "chat_id": CHAT_ID,
         "text": mensaje,
@@ -40,10 +46,8 @@ def enviar_ultimo_articulo():
             res = json.loads(resp.read().decode("utf-8"))
             if res.get("ok"):
                 print(f"Publicado en Telegram con éxito: {titulo}")
-    except urllib.error.HTTPError as e:
-        print(f"Error HTTP {e.code}: {e.read().decode('utf-8')}")
     except Exception as e:
-        print(f"Error de conexión: {e}")
+        print(f"Error al enviar a Telegram: {e}")
 
 if __name__ == "__main__":
     enviar_ultimo_articulo()
