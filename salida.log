@@ -1,12 +1,4 @@
 ========================================
-Iniciando ciclo: Thu Dec 31 10:25:15 -04 2026
+Iniciando ciclo: Thu Dec 31 13:19:02 -04 2026
 Probando con gemini-3.5-flash-lite (intento 1)...
-Artículo creado con éxito: 5 funciones secretas de Android que los fabricantes no quieren que sepas (y deberías usar ya)
-[main 8296da2] Nuevo articulo: 2026-12-31 10:25
- 5 files changed, 67 insertions(+)
- create mode 100644 articulos/2026-12-31-5-funciones-secretas-de-android-que-los-fabricantes-no-quier.html
- create mode 100755 auto.sh
- create mode 100644 salida.log
-To https://github.com/d09094699-wq/Santa.github.io.git
-   9be4b20..8296da2  main -> main
-Ciclo completado. Esperando 3 horas...
+Artículo creado con éxito: El modo fantasma de tu Android: 3 ajustes ocultos para recuperar tu privacidad absoluta
