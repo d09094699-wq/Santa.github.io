@@ -58,24 +58,38 @@ def generar_texto_con_reintentos(prompt, intentos_por_modelo=3, espera=10):
     return None
 
 def generar_imagen_articulo(titulo, nombre_base):
-    prompt_img = f"Ilustración editorial moderna, llamativa y limpia, estilo arte digital de alta calidad sin texto escrito sobre: {titulo}"
+    prompt_img = f"Editorial digital illustration, modern, vibrant, high quality, no text, about: {titulo}"
     ruta_img = os.path.join(CARPETA_IMAGENES, f"{nombre_base}.jpg")
     
     try:
-        print("Generando imagen con IA...")
-        res = client.models.generate_content(
-            model="gemini-2.5-flash-image",
-            contents=prompt_img
+        print("Probando generar imagen con Imagen 3...")
+        res = client.models.generate_images(
+            model="imagen-3.0-generate-002",
+            prompt=prompt_img,
+            config={"number_of_images": 1, "output_mime_type": "image/jpeg"}
         )
-        for part in res.candidates[0].content.parts:
-            if part.inline_data:
-                img = Image.open(BytesIO(part.inline_data.data)).convert("RGB")
-                img.thumbnail((800, 450))
-                img.save(ruta_img, "JPEG", quality=82, optimize=True)
-                print("Imagen generada y optimizada con éxito.")
-                return f"imagenes/{nombre_base}.jpg"
-    except Exception as e:
-        print(f"No se pudo crear imagen en este ciclo (continuando sin imagen): {e}")
+        if res.generated_images:
+            img = Image.open(BytesIO(res.generated_images[0].image.image_bytes)).convert("RGB")
+            img.thumbnail((800, 450))
+            img.save(ruta_img, "JPEG", quality=82, optimize=True)
+            print("Imagen 3 generada y optimizada con éxito.")
+            return f"imagenes/{nombre_base}.jpg"
+    except Exception as e1:
+        print(f"Imagen 3 no disponible ({e1}), probando Gemini Image...")
+        try:
+            res = client.models.generate_content(
+                model="gemini-2.5-flash-image",
+                contents=prompt_img
+            )
+            for part in res.candidates[0].content.parts:
+                if part.inline_data:
+                    img = Image.open(BytesIO(part.inline_data.data)).convert("RGB")
+                    img.thumbnail((800, 450))
+                    img.save(ruta_img, "JPEG", quality=82, optimize=True)
+                    print("Gemini Image generada con éxito.")
+                    return f"imagenes/{nombre_base}.jpg"
+        except Exception as e2:
+            print(f"Detalle error imagen: {e2}")
     return None
 
 def limpiar_nombre_archivo(texto):
