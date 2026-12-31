@@ -23,19 +23,9 @@ CATEGORIAS = [
     "Consejos prácticos de productividad y ahorro de tiempo"
 ]
 
-ANUNCIO_SUPERIOR = """
-<!-- PEGA AQUI TU CODIGO DE ANUNCIO SUPERIOR (BANNER) -->
-<div style="background:#f4f4f4; border:1px dashed #ccc; padding:15px; text-align:center; margin:15px 0; color:#666;">
-    [Espacio Publicitario Superior]
-</div>
-"""
+ANUNCIO_SUPERIOR = ""
 
-ANUNCIO_INFERIOR = """
-<!-- PEGA AQUI TU CODIGO DE ANUNCIO INFERIOR (NATIVE / BANNER) -->
-<div style="background:#f4f4f4; border:1px dashed #ccc; padding:15px; text-align:center; margin:20px 0; color:#666;">
-    [Espacio Publicitario Inferior]
-</div>
-"""
+ANUNCIO_INFERIOR = ""
 
 os.makedirs(CARPETA_ARTICULOS, exist_ok=True)
 client = genai.Client()
@@ -86,6 +76,7 @@ def actualizar_index():
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <script src="https://quge5.com/88/tag.min.js" data-zone="329971" async data-cfasync="false"></script>
     <meta name="monetag" content="bb67e8d572786e74a47578394ac5fdbd">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Descubrimientos y Guías Diarias</title>
@@ -151,6 +142,7 @@ def main():
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <script src="https://quge5.com/88/tag.min.js" data-zone="329971" async data-cfasync="false"></script>
     <meta name="monetag" content="bb67e8d572786e74a47578394ac5fdbd">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{titulo}</title>
